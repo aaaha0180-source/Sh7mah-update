@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d0a"><meta name="description" content="زبدة — متابع السعرات والتغذية بالتصوير.">
+<title>زبدة — تغذيتك ببساطة</title>
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div><div class="date">الاثنين، 24 أغسطس</div><h1 id="pageTitle">اليوم</h1></div><div class="streak">2 <span>◆</span></div></header>
+<main>
+<section class="screen active" id="today">
+<div class="days"><button>22</button><button>23</button><button class="selected">24</button><button>25</button><button>26</button><button>27</button><button>28</button></div>
+<div class="goal-card">
+<div class="ring" id="ring"><div><strong id="remaining">1,719</strong><span>متبقي · سعرة</span></div></div>
+<div class="macro-grid"><div><b>27/92</b><span>بروتين</span><i class="p"></i></div><div><b>202/409</b><span>كارب</span><i class="c"></i></div><div><b>17/83</b><span>دهون</span><i class="f"></i></div></div>
+<div class="water"><span>الماء 💧</span><b>0.0 / 2.5 لتر</b><button id="addWater">+ كوب</button><div class="waterbar"><i id="waterFill"></i></div></div>
+</div>
+<div class="section-row"><h2>وجبات اليوم</h2><span id="totalCalories">1,031 سعرة</span></div>
+<div id="mealList" class="meal-list"><article class="meal"><img src="food.jpg" onerror="this.style.display='none'"><div class="meal-info"><strong>فطور متنوع</strong><small>2:44 م</small><div><span class="dot protein"></span> بروتين 27غ <span class="dot carb"></span> كارب 202غ <span class="dot fat"></span> دهون 17غ</div></div><b>1031<small>سعرة</small></b></article></div>
+</section>
+<section class="screen" id="progress"><div class="seg"><button class="active">أسبوع</button><button>شهر</button><button>3 أشهر</button></div><div class="locked"><div class="lock">🔒</div><h2>متاح للمشتركين فقط</h2><p>شوف وزنك والتزامك على مدى أسابيع، مو بس اليوم.</p><button class="primary" onclick="alert('زبدة برو قريباً ✨')">افتح زبدة برو</button></div></section>
+<section class="screen" id="recipes"><div class="recipe-head"><div><h2>وصفات</h2><p>احفظ أي وصفة شفتها ولا تضيع منك</p></div><button class="add" id="recipeAdd">＋</button></div><div class="tabs"><button class="active">وصفاتي</button><button>استكشف</button></div><div id="recipeEmpty" class="empty"><div class="bookmark">♡</div><h3>ما عندك وصفات بعد</h3><p>شفت وصفة عجبتك؟ احفظها بضغطة، وزبدة تحسب سعراتها.</p><button class="primary" id="firstRecipe">🔗 أضف أول وصفة</button></div></section>
+<section class="screen" id="settings"><h2>الإعدادات</h2><div class="setting-section"><label>خطتي</label><button class="setting"><span>🎯</span><b>أهدافي، السعرات والماكروز</b><em>2,750</em>›</button></div><div class="setting-section"><label>الصحة</label><button class="setting"><span>♡</span><b>مزامنة Health Connect</b><em>قريباً</em></button></div><div class="setting-section"><label>التطبيق</label><button class="setting"><span>☾</span><b>المظهر</b><em>ليلي</em></button><button class="setting"><span>◎</span><b>اللغة</b><em>العربية</em>›</button></div><div class="setting-section"><label>الاشتراك</label><button class="setting"><span>◆</span><b>إدارة الاشتراك</b>›</button><button class="setting"><span>↻</span><b>استعادة الاشتراك</b>›</button></div><p class="note">اشتراكك مربوط بحساب Google اللي اشتريت فيه، ويظل محفوظ لك حتى لو حذفت التطبيق أو غيرت جوالك.</p><div class="setting-section"><button class="setting"><span>?</span><b>تواصل معنا</b>›</button><button class="setting"><span>☆</span><b>قيّم زبدة</b>›</button></div></section>
+</main>
+<nav class="bottom"><button data-screen="settings"><span>♙</span><small>الإعدادات</small></button><button data-screen="recipes"><span>▱</span><small>وصفات</small></button><button class="camera" id="cameraBtn"><span>📷</span></button><button data-screen="progress"><span>⌁</span><small>تقدمي</small></button><button data-screen="today" class="active"><span>⌂</span><small>اليوم</small></button></nav>
+<input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+<div class="modal" id="cameraModal">
+  <div class="modal-card camera-card">
+    <button class="close" id="closeCamera">×</button>
+    <video id="cameraVideo" autoplay playsinline muted></video>
+    <canvas id="cameraCanvas" hidden></canvas>
+    <div class="camera-actions">
+      <button class="secondary" id="pickPhoto">🖼️ اختيار صورة</button>
+      <button class="shutter" id="takePhoto" aria-label="التقاط الصورة">●</button>
+    </div>
+    <p class="camera-hint">وجّه الكاميرا نحو الوجبة كاملة ثم اضغط الزر.</p>
+  </div>
+</div>
+<div class="modal" id="photoModal">
+  <div class="modal-card">
+    <button class="close" id="closeModal">×</button>
+    <img id="preview" alt="صورة الوجبة">
+    <div id="analysis"><span class="spinner"></span><h3>زبدة تحلل وجبتك…</h3><p>نتعرف على الأكلة والمكونات ونقدّر السعرات والماكروز.</p></div>
+    <div id="result" hidden>
+      <div class="result-title">وجبة مقترحة</div>
+      <h2 id="resultName">—</h2>
+      <strong class="big"><span id="resultCalories">0</span> <small>سعرة</small></strong>
+      <div class="result-macros">
+        <span id="resultProtein">بروتين 0غ</span>
+        <span id="resultCarbs">كارب 0غ</span>
+        <span id="resultFat">دهون 0غ</span>
+      </div>
+      <div class="foods" id="resultFoods"></div>
+      <button class="primary" id="addMeal">أضفها لليوم</button>
+    </div>
+    <div id="errorBox" class="error-box" hidden></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</div></body></html>
